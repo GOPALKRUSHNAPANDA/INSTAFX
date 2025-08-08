@@ -1,0 +1,28 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+}
+
+canvas {
+  border: 1px solid #ccc;
+  background-color: #fff;
+}
+
+.text-box {
+  position: absolute;
+  padding: 5px;
+  border: 1px dashed #999;
+  background: transparent;
+  cursor: move;
+  min-width: 100px;
+  text-align: left;
+}
+
+.text-styling button {
+  font-weight: bold;
+  padding: 3px 8px;
+}
+
+.text-box:focus {
+  outline: none;
+  background-color: rgba(255, 255, 255, 0.6);
+}
