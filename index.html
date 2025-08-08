@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>InstaFX - Photo Editor</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="bg-light">
+
+<div class="container py-4 text-center">
+  <h2 class="fw-bold mb-3">InstaFX - Photo Editor</h2>
+
+  <!-- Upload + Delete + Apply Filter -->
+  <div class="d-flex justify-content-center align-items-center gap-2 mb-2 flex-wrap">
+    <input type="file" id="upload" class="form-control" accept="image/*" style="max-width: 250px;">
+    <img id="deleteImageBtn" src="https://cdn-icons-png.flaticon.com/512/6861/6861362.png"
+         alt="Delete" title="Delete Image"
+         style="width: 30px; height: 30px; cursor: pointer; display: none;">
+    <select id="filterSelect" class="form-select w-auto">
+      <option value="none">No Filter</option>
+      <option value="grayscale(100%)">Grayscale</option>
+      <option value="sepia(100%)">Sepia</option>
+      <option value="blur(2px)">Blur</option>
+      <option value="contrast(200%)">High Contrast</option>
+    </select>
+  </div>
+
+  <!-- Tool Buttons -->
+  <div class="d-flex justify-content-center flex-wrap gap-2 mb-3">
+    <button id="addTextBtn" class="btn btn-primary"><i class="bi bi-type"></i> Add Text</button>
+    <button id="drawBtn" class="btn btn-primary"><i class="bi bi-pencil-fill"></i> Draw</button>
+    <button id="cropBtn" class="btn btn-warning"><i class="bi bi-crop"></i> Crop</button>
+    <button id="undoBtn" class="btn btn-secondary"><i class="bi bi-arrow-counterclockwise"></i></button>
+    <button id="redoBtn" class="btn btn-secondary"><i class="bi bi-arrow-clockwise"></i></button>
+    <button id="downloadBtn" class="btn btn-success"><i class="bi bi-download"></i></button>
+  </div>
+
+  <!-- Color Pickers -->
+  <div class="d-flex justify-content-center align-items-center gap-3 mb-3 flex-wrap">
+    <label>Draw Color: <input type="color" id="drawColor" value="#000000"></label>
+    <label>Text Color: <input type="color" id="textColor" value="#000000"></label>
+  </div>
+
+  <!-- Text Styling -->
+  <div class="d-flex justify-content-center flex-wrap gap-2 mb-3 text-styling">
+    <select id="fontFamily" class="form-select w-auto">
+      <option value="Arial">Arial</option>
+      <option value="Georgia">Georgia</option>
+      <option value="Courier New">Courier</option>
+      <option value="Verdana">Verdana</option>
+    </select>
+    <select id="fontSize" class="form-select w-auto">
+      <option value="16px">16</option>
+      <option value="20px">20</option>
+      <option value="24px">24</option>
+      <option value="30px">30</option>
+    </select>
+    <button id="boldBtn" class="btn btn-outline-dark">B</button>
+    <button id="italicBtn" class="btn btn-outline-dark"><em>I</em></button>
+    <button id="underlineBtn" class="btn btn-outline-dark"><u>U</u></button>
+    <button id="alignLeftBtn" class="btn btn-outline-dark"><i class="bi bi-text-left"></i></button>
+    <button id="alignCenterBtn" class="btn btn-outline-dark"><i class="bi bi-text-center"></i></button>
+    <button id="alignRightBtn" class="btn btn-outline-dark"><i class="bi bi-text-right"></i></button>
+    <input type="color" id="textBgColor" title="Text Background Color">
+  </div>
+
+  <!-- Canvas -->
+  <div class="canvas-container border rounded shadow" style="overflow: auto;">
+    <canvas id="canvas" width="800" height="500"></canvas>
+  </div>
+</div>
+
+<footer class="position-fixed bottom-0 end-0 p-2 text-muted small">
+  Made by <strong>Gopal Krushna Panda</strong>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
